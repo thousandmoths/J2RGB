@@ -6,7 +6,7 @@
     "processor": "WB32F3G71",
     "bootloader": "wb32-dfu",
     "usb": {
-        "vid": "0x362D",
+        "vid": "0x3434",
         "pid": "0x1509",
         "device_version": "1.0.1"
     },

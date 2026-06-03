@@ -16,6 +16,8 @@
 
 #pragma once
 #include "eeconfig_kb.h"
+#define WEB_DRIVER_KEYCHRON
+#define KC_PROTOCOL_VERSION 0x0100
 /* Encoder Configuration */
 #define ENCODER_DEFAULT_POS 0x3
 #define ENCODER_MAP_KEY_DELAY 2
