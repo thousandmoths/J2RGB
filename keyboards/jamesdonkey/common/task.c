@@ -37,6 +37,20 @@ bool process_record_vendor(uint16_t keycode, keyrecord_t *record) {
 
     if (!process_record_vendor_kb(keycode, record)) return false;
 
+#if defined(KEYCHRON_RGB_ENABLE) && defined(EECONFIG_SIZE_CUSTOM_RGB)
+#    if defined(RETAIL_DEMO_ENABLE)
+    extern bool process_record_retail_demo(uint16_t keycode, keyrecord_t *record);
+    if (!process_record_retail_demo(keycode, record)) {
+        return false;
+    }
+#    endif
+
+    extern bool process_record_keychron_rgb(uint16_t keycode, keyrecord_t *record);
+    if (!process_record_keychron_rgb(keycode, record)) {
+        return false;
+    }
+#endif
+
     return true;
 }
 
@@ -77,6 +91,10 @@ void task(void) {
 #endif
 #ifdef FACTORY_TEST_ENABLE
     factory_test_task();
+#endif
+#if defined(RETAIL_DEMO_ENABLE) && defined(KEYCHRON_RGB_ENABLE) && defined(EECONFIG_SIZE_CUSTOM_RGB)
+    extern void retail_demo_task(void);
+    retail_demo_task();
 #endif
     common_task();
 

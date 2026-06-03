@@ -127,3 +127,13 @@ const snled27351_led_t PROGMEM g_snled27351_leds[RGB_MATRIX_LED_COUNT] = {
     {1, J_3,    L_3,    K_3}
 };
 #endif
+
+#ifdef KEYCHRON_RGB_ENABLE
+HSV default_per_key_led[RGB_MATRIX_LED_COUNT] = {
+    [0 ... RGB_MATRIX_LED_COUNT - 1] = {43, 255, 255} // Default to HSV_YELLOW
+};
+
+uint8_t default_region[RGB_MATRIX_LED_COUNT] = {
+    [0 ... RGB_MATRIX_LED_COUNT - 1] = 0
+};
+#endif

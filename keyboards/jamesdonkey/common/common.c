@@ -301,6 +301,12 @@ bool via_command_kb(uint8_t *data, uint8_t length) {
             return true;
             break;
 #endif
+#ifdef KEYCHRON_RGB_ENABLE
+        case 0xA8:
+            extern void kc_rgb_matrix_rx(uint8_t *data, uint8_t length);
+            kc_rgb_matrix_rx(data, length);
+            break;
+#endif
         default:
             return false;
     }
