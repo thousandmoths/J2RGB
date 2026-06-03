@@ -1,7 +1,7 @@
 {
   "name": "JamesDonkey J2",
   "vendorId": "0x3434",
-  "productId": "0x1509",
+  "productId": "0x0811",
   "keycodes": ["qmk_lighting"],
   "menus": [
     {
